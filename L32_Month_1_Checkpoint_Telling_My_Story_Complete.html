@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 32: Month 1 checkpoint: telling my story + Homework</title><style>
+/* ============================================================
+   shared-lesson.css  —  Melinda Metin English Course
+   Phase 2 · Everything uses the same centred accordion-card style
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* ── Tokens ─────────────────────────────────────────────────── */
+:root {
+  --cream:  #fff8f0;
+  --c1:     #e85d4a;
+  --c1d:    rgba(232,93,74,.10);
+  --c2:     #2a9d8f;
+  --c2d:    rgba(42,157,143,.10);
+  --c3:     #f4a261;
+  --c3d:    rgba(244,162,97,.13);
+  --c4:     #4a90d9;
+  --c4d:    rgba(74,144,217,.10);
+  --c5:     #52b788;
+  --c5d:    rgba(82,183,136,.12);
+  --c6:     #e63946;
+  --c6d:    rgba(230,57,70,.10);
+  --c7:     #7c5cbf;
+  --c7d:    rgba(124,92,191,.10);
+  --text:   #2d3748;
+  --muted:  #718096;
+  --border: #ede0d0;
+  --surf:   #fff;
+  /* legacy aliases used inline by HTML */
+  --primary:        #4a90d9;
+  --primary-dark:   #2a6db5;
+  --primary-light:  rgba(74,144,217,.12);
+  --secondary:      #2a9d8f;
+  --secondary-light:rgba(42,157,143,.12);
+  --accent:         #f4a261;
+  --accent-light:   rgba(244,162,97,.12);
+}
+
+/* ── Reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* subtle dot grid */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(232,93,74,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Container — narrow, centred ─────────────────────────────── */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 28px 16px 70px;
+  position: relative; z-index: 1;
+}
+
+/* ── Page header ─────────────────────────────────────────────── */
+.page-header {
+  background: linear-gradient(135deg, #0891b2, #2a9d8f, #52b788);
+  border-radius: 22px;
+  padding: 26px 28px 22px;
+  margin-bottom: 18px;
+  position: relative; overflow: hidden; color: #fff;
+}
+.page-header::before, .page-header::after {
+  content: ''; position: absolute; border-radius: 50%;
+  opacity: .12; pointer-events: none; background: #fff;
+}
+.page-header::before { width:220px; height:220px; top:-60px; right:-60px; }
+.page-header::after  { width:140px; height:140px; bottom:-50px; left:30px; }
+
+.lesson-badge-pill {
+  display: inline-block;
+  background: rgba(255,255,255,.25);
+  border: 2px solid rgba(255,255,255,.38);
+  border-radius: 50px; padding: 3px 14px;
+  font-size: 11px; font-weight: 900; color: #fff;
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px;
+}
+
+.page-header h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(22px, 5vw, 34px);
+  color: #fff; line-height: 1.15; margin-bottom: 7px;
+}
+.page-header .subtitle {
+  font-size: 13px; color: rgba(255,255,255,.88); font-weight: 700;
+}
+
+/* meta pills (⏱ pts ✅) */
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.meta-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.22);
+  border: 1.5px solid rgba(255,255,255,.32);
+  border-radius: 50px; padding: 3px 11px;
+  font-size: 11.5px; font-weight: 800; color: #fff; white-space: nowrap;
+}
+
+/* ── THE UNIVERSAL CARD STYLE ────────────────────────────────── */
+/*
+   Every content block — warm-up, grammar, example, tip,
+   AND every exercise section — uses .sec as its outer wrapper.
+   They all look identical: white card, rounded, same border.
+*/
+.sec {
+  background: var(--surf);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+/* ── Accordion button (the section header row) ───────────────── */
+.accordion {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-bottom: 2px dashed var(--border);
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  text-align: left;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  transition: background .15s;
+  gap: 10px;
+}
+.accordion:hover { background: var(--c1d); }
+
+/* chevron */
+.accordion::after {
+  content: '›';
+  margin-left: auto;
+  font-size: 20px; font-weight: 900; color: var(--muted);
+  transition: transform .25s; line-height: 1;
+}
+.accordion.open::after { transform: rotate(90deg); }
+
+/* ── Panel (content inside the card) ────────────────────────── */
+.panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding .3s;
+  padding: 0 18px;
+}
+.panel.open {
+  max-height: 100000px;
+  padding: 16px 18px 20px;
+}
+
+/* ── Warm-up, Grammar, Example, Tip boxes ────────────────────── */
+/* These now live inside .sec > .accordion + .panel — 
+   their internal colour still distinguishes them visually */
+
+.warmup-box {
+  background: var(--c3d);
+  border: 2px solid var(--c3);
+  border-radius: 12px; padding: 14px 16px;
+  font-size: 13px; font-weight: 700; line-height: 1.7;
+}
+.warmup-box h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px; color: #92400e; margin-bottom: 7px;
+}
+
+.grammar-box {
+  background: var(--c2d);
+  border: 2px solid var(--c2);
+  border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+}
+.grammar-box h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px; color: var(--c2); margin-bottom: 8px;
+}
+.grammar-box table {
+  width: 100%; border-collapse: collapse;
+  font-size: 12.5px; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--border);
+}
+.grammar-box thead tr { background: linear-gradient(90deg, var(--c1), var(--c4)); }
+.grammar-box th {
+  padding: 7px 10px; font-weight: 900; color: #fff;
+  text-align: left; font-size: 10px;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.grammar-box tbody tr:nth-child(even) { background: var(--c1d); }
+.grammar-box tbody tr:nth-child(odd)  { background: #fff; }
+.grammar-box td { padding: 6px 10px; font-size: 12.5px; vertical-align: top; }
+
+.example-box {
+  background: var(--c5d); border: 2px solid var(--c5);
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 13px; font-weight: 700; line-height: 1.9; margin-bottom: 10px;
+}
+
+.tip-box {
+  background: var(--c3d); border: 2px solid var(--c3);
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 13px; font-weight: 700; line-height: 1.7;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+
+/* ── Exercise rows ───────────────────────────────────────────── */
+.exercise {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  background: var(--cream); border: 2px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; margin-bottom: 7px;
+  font-size: 13px; font-weight: 700; line-height: 1.85;
+}
+.exercise label { display: contents; }
+
+/* ── Inputs ──────────────────────────────────────────────────── */
+input[type="text"] {
+  border: none; border-bottom: 2.5px solid var(--border);
+  background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 800;
+  color: var(--text); outline: none; min-width: 90px;
+  text-align: center; padding: 2px 4px;
+  transition: border-color .2s; vertical-align: middle;
+}
+input[type="text"]:focus { border-bottom-color: var(--c1); }
+input[type="text"].correct {
+  border-bottom-color: var(--c5); color: var(--c5);
+  background: rgba(82,183,136,.09); border-radius: 4px;
+}
+input[type="text"].incorrect {
+  border-bottom-color: var(--c6); color: var(--c6);
+  background: var(--c6d); border-radius: 4px;
+}
+
+/* ── Sentence ordering ───────────────────────────────────────── */
+.order-sentence {
+  background: var(--cream); border: 2px solid var(--border);
+  border-radius: 10px; padding: 9px 12px; margin-bottom: 8px;
+}
+.order-sentence p {
+  font-size: 12px; font-weight: 900; color: var(--muted);
+  margin-bottom: 6px; font-style: italic;
+}
+.order-sentence input[type="text"] { width: calc(100% - 54px); min-width: unset; text-align: left; }
+
+/* ── Match rows ──────────────────────────────────────────────── */
+.match-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.match-row .label { font-weight: 900; color: var(--c1); min-width: 20px; }
+.match-row input[type="text"] { width: 70px; min-width: unset; text-align: center; }
+
+/* ── Textarea ────────────────────────────────────────────────── */
+textarea {
+  width: 100%; border: 2px solid var(--border); border-radius: 9px;
+  padding: 10px 12px; font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--text);
+  background: var(--cream); resize: vertical; margin-top: 8px;
+  transition: border-color .2s; line-height: 1.75; outline: none;
+}
+textarea:focus { border-color: var(--c1); background: #fff; }
+
+/* ── Writing / Speaking prompts ──────────────────────────────── */
+.writing-prompt {
+  background: var(--c2d); border: 2px solid rgba(42,157,143,.3);
+  border-radius: 12px; padding: 12px 14px;
+  font-size: 13px; font-weight: 700;
+}
+.writing-prompt h4 {
+  font-family: 'Fredoka One', cursive; font-size: 14px;
+  color: var(--c2); margin-bottom: 5px;
+}
+
+.speaking-prompt {
+  background: var(--c7d); border: 2px solid rgba(124,92,191,.3);
+  border-radius: 12px; padding: 12px 14px;
+  font-size: 13px; font-weight: 700;
+}
+.speaking-prompt h4 {
+  font-family: 'Fredoka One', cursive; font-size: 14px;
+  color: var(--c7); margin-bottom: 5px;
+}
+
+/* ── Instruction note ────────────────────────────────────────── */
+.instr {
+  background: var(--c3d); border: 2px solid var(--c3);
+  border-radius: 8px; padding: 7px 11px;
+  font-size: 12px; font-weight: 700; color: #78350f;
+  margin-bottom: 10px; line-height: 1.6;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.check-btn {
+  background: var(--c1); color: #fff; border: none;
+  border-radius: 50px; padding: 4px 10px;
+  font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 900;
+  cursor: pointer; transition: background .15s, transform .1s;
+  vertical-align: middle; margin-left: 3px; flex-shrink: 0;
+}
+.check-btn:hover { background: var(--c2); transform: translateY(-1px); }
+
+.check-all-btn {
+  width: 100%; color: #fff; border: none; border-radius: 11px;
+  padding: 11px; font-family: 'Fredoka One', cursive; font-size: 15px;
+  cursor: pointer; margin-top: 11px;
+  background: linear-gradient(135deg, var(--c1), var(--c4));
+  box-shadow: 0 4px 14px rgba(232,93,74,.2);
+  transition: transform .15s, box-shadow .15s;
+}
+.check-all-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(232,93,74,.3); }
+
+.submit-btn {
+  display: block; width: 100%; padding: 15px; margin-top: 18px;
+  border: none; border-radius: 15px;
+  background: linear-gradient(135deg, var(--c1), var(--c4));
+  color: #fff; font-family: 'Fredoka One', cursive; font-size: 19px;
+  cursor: pointer; box-shadow: 0 6px 20px rgba(232,93,74,.25);
+  transition: transform .15s, box-shadow .15s; text-align: center;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,93,74,.33); }
+
+/* ── Feedback ────────────────────────────────────────────────── */
+.feedback-msg { font-size: 11px; font-weight: 900; margin-left: 4px; vertical-align: middle; }
+.feedback-msg.ok  { color: var(--c5); }
+.feedback-msg.bad { color: var(--c6); }
+
+/* ── Page nav ────────────────────────────────────────────────── */
+.page-nav {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 24px; gap: 8px; flex-wrap: wrap;
+}
+.page-nav a {
+  display: inline-block; padding: 9px 20px; border-radius: 50px;
+  border: 2.5px solid var(--border); background: #fff;
+  font-family: 'Fredoka One', cursive; font-size: 13px;
+  cursor: pointer; transition: all .18s; color: var(--muted); text-decoration: none;
+}
+.page-nav a:hover { transform: translateY(-2px); border-color: var(--c1); color: var(--c1); }
+.page-nav a.hw-link {
+  color: #fff; border-color: transparent;
+  background: linear-gradient(135deg, var(--c1), var(--c4));
+  box-shadow: 0 4px 12px rgba(232,93,74,.25);
+}
+.page-nav a.hw-link:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(232,93,74,.33); }
+
+/* ── section / lesson-section wrappers — just spacing ───────── */
+.lesson-section { margin-bottom: 4px; }
+.lesson-section > h2 { display: none; } /* section titles now live in accordion buttons */
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .page-header { padding: 20px 16px 18px; }
+  .page-header h1 { font-size: 22px; }
+  .accordion { padding: 11px 14px; font-size: 13px; }
+  .panel.open { padding: 12px 14px 16px; }
+  .order-sentence input[type="text"] { width: 100%; margin-bottom: 5px; }
+  .page-nav a { padding: 8px 14px; font-size: 12px; }
+}
+
+
+/* ============================================================
+   SCROLL FIX
+   Keeps the document itself scrollable in embedded/browser
+   previews and prevents long content from being clipped.
+   ============================================================ */
+
+html {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.container {
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+
+/* Allow very long accordion sections to expand without being
+   clipped by the panel's previous 9000px ceiling. */
+.panel.open {
+  max-height: 100000px;
+  overflow: visible;
+}
+
+/* Phase 4: extra controls only; original Phase 3 style above. */
+body { font-family: 'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif; }
+.page-header h1,.warmup-box h3,.grammar-box h3,.page-nav a,.speaking-prompt h4,.writing-prompt h4,.check-all-btn,.submit-btn,.overview-title {font-family:'Fredoka One','Nunito','Arial Rounded MT Bold',Arial,sans-serif;font-weight:900;}
+.page-header h1 {position:relative;z-index:1}
+.page-header .subtitle {position:relative;z-index:1}
+button,input,textarea,select{font-family:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #73cfc0;outline-offset:2px}
+.warmup-box {margin-bottom:5px}
+.warmup-box ul,.panel ul,.panel ol {padding-left:19px}
+.warmup-box .note{margin-top:6px}
+.grammar-box p + p{margin-top:6px}
+.grammar-box .focus-line{font-weight:800;margin-bottom:6px}
+.grammar-box table{margin-top:6px;border-radius:9px;border-collapse:collapse;overflow:hidden;table-layout:auto}
+.grammar-box th:first-child,.grammar-box td:first-child{width:36%}
+.grammar-box tbody tr:nth-child(even){background:#e9dfd5}
+.grammar-box tbody tr:nth-child(odd){background:white}
+.grammar-box td:first-child{font-weight:800}
+.grammar-box .notebottom{font-size:12px;margin-top:8px}
+.exercise {display:block;padding:10px 12px}
+.exercise label{display:block}
+.exercise .gap-input{display:inline-block;min-width:85px;max-width:100%;width:130px;color:var(--text);text-align:center}
+.exercise .full-input{width:100%;text-align:left}
+.exercise .full-input::placeholder,.exercise .gap-input::placeholder{color:#85929b;font-weight:600}
+.exercise .feedback-msg{display:block;margin:4px 0 0;min-height:0}
+.exercise .answerkey,.answerkey{display:none;margin:6px 0 0;padding:6px 9px;border:1px dashed #c6a46a;background:#fff4db;border-radius:6px;font-size:12px;color:#704b18}
+.teacher .answerkey,.teacher .teacher-only{display:block}
+.teacher-only{display:none}
+.check-btn{padding:7px 13px;margin:5px 0 0;font-size:12px}
+.check-result{display:inline-block;margin:5px 0 0 8px;font-size:12px;font-weight:800;color:var(--muted)}
+.mini{font-size:12px;color:var(--muted);font-weight:700}
+.panel > p{margin-bottom:9px}
+.panel > h3{font-size:15px;margin-bottom:8px}
+.panel .exercise+.exercise{margin-top:7px}
+.panel .open-question{margin:9px 0}
+.open-question label{display:block;font-size:13px;font-weight:800}
+.open-question textarea{margin-top:5px}
+.wordcount{font-size:12px;color:var(--muted);text-align:right}
+.duration{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;margin-left:auto}
+.accordion::after{margin-left:0}
+.accordion .label-text{flex:1}
+.sec > .panel{display:none;max-height:none;transition:none;overflow:visible;padding:0}
+.sec > .panel.open{display:block;max-height:none;padding:16px 18px 20px}
+.sec{overflow:hidden}
+.story{background:var(--c2d);border:2px solid var(--c2);border-radius:12px;padding:14px 16px;margin:10px 0}
+.story h3{font-family:'Fredoka One','Nunito',Arial,sans-serif;font-size:14px;color:var(--c2);font-weight:900;margin-bottom:6px}
+.matching-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.matching-grid ol{padding-left:23px}
+.matching-grid li{margin-bottom:9px;font-size:13px}
+.matching-grid select,.score{padding:3px 7px;border:2px solid var(--border);border-radius:6px;background:#fff;color:var(--text);font-size:12px}
+.matching-grid select.correct{color:#087345;border-color:#52b788;background:#e8f6ed}
+.matching-grid select.incorrect{color:#ae2738;border-color:#e63946;background:#fff0f0}
+.matching-grid select{display:block;margin:5px 0;width:100%;max-width:120px}
+.matching-grid .feedback-msg{display:block;margin-left:0;font-size:11px}
+.matching-grid .def{background:var(--cream);border-radius:8px;padding:4px 7px}
+.matching-grid .def li{margin:4px 0 9px}
+.read-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.small-button{padding:7px 11px;font-size:12px;font-weight:800;border:2px solid var(--border);border-radius:50px;background:white;color:var(--text);cursor:pointer;text-decoration:none;display:inline-block}
+.small-button:hover{border-color:var(--c2);color:var(--c2)}
+.small-button.active{background:var(--c2);color:white;border-color:var(--c2)}
+.small-button:disabled{opacity:.5;cursor:default}
+.page-nav .disabled{color:#9aa3a7;pointer-events:none}
+.tools{margin-top:18px;padding:11px 13px;font-size:13px;background:rgba(255,255,255,.74);border:1.5px solid var(--border);border-radius:12px}
+.tools summary{cursor:pointer;font-family:'Nunito',Arial,sans-serif;font-weight:800;color:var(--muted);list-style:none}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:'›';float:right;font-size:16px}
+.tools[open] summary::after{transform:rotate(90deg)}
+.toolrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.toolrow label{font-size:12px;font-weight:800}
+.toolrow input{accent-color:var(--c2)}
+.timer-box{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--c2);margin-right:4px}
+.status{font-size:11px;color:var(--muted);margin-top:7px}
+.rubric{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.rubric th,.rubric td{border:1px solid var(--border);padding:6px;text-align:left;vertical-align:top}
+.rubric th{background:var(--c2d)}
+.rubric select{width:50px;max-width:100%}
+.rubric-box{margin-top:12px}
+.overview-title{font-size:18px;color:var(--c2);margin-bottom:5px}
+.month-intro{padding:13px 14px}
+.week-row{padding:9px 0;border-top:1px solid var(--border)}
+.week-row:first-child{border-top:0}
+.week-row .week-label{font-size:11px;color:#92400e;font-weight:900;margin:0 0 4px}
+.overview-lesson{display:flex;align-items:center;gap:7px;padding:7px 0}
+.overview-lesson .topic{flex:1;min-width:0;line-height:1.4;font-size:13px;font-weight:800}
+.overview-lesson .topic small{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+.overview-lesson .small-button{padding:5px 8px;font-size:11px;flex-shrink:0}
+.complete-link{color:var(--c2);border-color:var(--c2);background:var(--c2d)}
+.progress-count{margin-top:8px;font-size:12px;color:var(--muted);font-weight:800}
+.progress-track{height:7px;background:#e7e0d6;border-radius:12px;overflow:hidden;margin-top:4px}
+.progress-track div{height:100%;background:linear-gradient(90deg,#0891b2,#52b788);border-radius:12px}
+.overview-section{margin-top:11px}
+.transcript{margin:9px 0}
+.transcript summary{font-size:12px;color:var(--c2);font-weight:800;cursor:pointer}
+@media(max-width:600px){.duration{font-size:10px}.sec > .panel.open{padding:12px 14px 16px}.overview-lesson{gap:4px}.matching-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.exercise .gap-input{width:118px}.overview-lesson .small-button{padding:5px 7px}.page-nav{justify-content:flex-start}.page-header h1{line-height:1.18}}
+@media(max-width:350px){.matching-grid{grid-template-columns:1fr}.overview-lesson{flex-wrap:wrap}.overview-lesson .topic{flex-basis:100%}}
+@media print{body{background:white}body::before{display:none}.container{max-width:100%;padding:0}.page-nav,.tools,.check-btn,.read-controls,.status,.check-result,.teacher-only,.answerkey{display:none!important}.sec > .panel{display:block!important;padding:10px!important}.sec{break-inside:avoid}.accordion{border-bottom:1px solid var(--border)}.accordion::after{display:none}.page-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Paragraph spacing for extended passages. */
+.story p+p{margin-top:10px}
+/* Switch between the two halves of this same standalone file. */
+.pair-tabs{display:flex;gap:8px;margin:0 0 13px;align-items:center}
+.pair-tabs a{flex:1;display:block;text-align:center;padding:10px 8px;border-radius:50px;border:2px solid var(--border);font-family:'Fredoka One','Nunito','Arial Rounded MT Bold',Arial,sans-serif;font-size:14px;font-weight:900;text-decoration:none;color:var(--muted);background:white;transition:all .18s}
+.pair-tabs a:hover{border-color:var(--c2);color:var(--c2)}
+.pair-tabs a[aria-current="page"]{background:linear-gradient(135deg,var(--c1),var(--c4));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(232,93,74,.22)}
+@media(max-width:600px){.pair-tabs a{font-size:12px;padding:9px 6px}}
+@media print{.pair-tabs{display:none}}
+
+</style></head><body><div class="container"><main id="main"><header class="page-header"><h1>Lesson 32: Month 1 checkpoint: telling my story</h1><p class="subtitle">B1 English Lesson · ~45 minutes</p></header><nav class="pair-tabs" aria-label="Lesson and homework"><a href="#lesson" aria-current="page">📖 Lesson · 45 min</a><a href="#homework" aria-current="false">✍️ Homework · 45 min</a></nav><section class="lesson-section"><div class="warmup-box"><h3>🗣️ Warm-up <span class="mini">· 5 min</span></h3><p>Talk about these questions with your teacher. Use full sentences.</p><ul><li>What have you learnt this month?</li><li>Tell me about a memorable event.</li><li>Which grammar point feels easiest or most difficult?</li></ul><p class="note"><strong>Goal:</strong> Demonstrate control and set a target for Month 2.</p></div></section><section class="lesson-section"><div class="grammar-box"><h3>Review: narratives, experience, past habits, clauses, modals <span class="mini">· 8 min</span></h3><p>Choose tenses by time, use sequencing for stories, relative clauses for definitions and modals for rules/advice. Support opinions with reasons and examples. Review your corrections after the scored task.</p></div><div class="grammar-box"><h3>Examples</h3><p>I used to be nervous, but I have improved. While I was training, a coach who was very patient helped me.</p></div><div class="grammar-box"><h3>Useful vocabulary</h3><table class="matching-table"><tbody><tr><td>reflect</td><td>Think carefully about past experience</td></tr><tr><td>feedback</td><td>Information to help improve</td></tr><tr><td>goal</td><td>Result you want to achieve</td></tr><tr><td>confidence</td><td>Belief in your ability</td></tr><tr><td>strategy</td><td>A planned way to achieve something</td></tr></tbody></table><p class="notebottom">Practise using each expression in a new sentence.</p></div></section><p class="instr">Assessment focus: complete the tasks before checking answers. Discuss your performance and agree a target with your teacher.</p><section class="lesson-section"><h2>Practice</h2><div class="sec"><button class="accordion" type="button" aria-expanded="false" aria-controls="ex1"><span class="label-text">1. Guided grammar and language practice</span><span class="duration">10 min</span></button><div class="panel" id="ex1"><p>Complete the gaps or follow the instructions. Explain two choices aloud.</p><div data-quiz="g"><div class="exercise"><label for="32-lesson-g0">1. Last year I <input type="text" class="answer gap-input" id="32-lesson-g0" aria-label="Question 1" data-key="32-lesson-g0" data-answer="[&quot;started&quot;]" autocomplete="off" placeholder="your answer" value=""> (start) a sketchbook.</label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: started</div></div><div class="exercise"><label for="32-lesson-g1">2. While I <input type="text" class="answer gap-input" id="32-lesson-g1" aria-label="Question 2" data-key="32-lesson-g1" data-answer="[&quot;was drawing&quot;]" autocomplete="off" placeholder="your answer" value=""> (draw), my friend arrived.</label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: was drawing</div></div><div class="exercise"><label for="32-lesson-g2">3. I <input type="text" class="answer gap-input" id="32-lesson-g2" aria-label="Question 3" data-key="32-lesson-g2" data-answer="[&quot;used&quot;]" autocomplete="off" placeholder="your answer" value=""> to be shy, but now I speak more. (past habit)</label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: used</div></div><div class="exercise"><label for="32-lesson-g3">4. A coach is someone <input type="text" class="answer gap-input" id="32-lesson-g3" aria-label="Question 4" data-key="32-lesson-g3" data-answer="[&quot;who&quot;,&quot;that&quot;]" autocomplete="off" placeholder="your answer" value=""> supports a team.</label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: who / that</div></div><div class="exercise"><label for="32-lesson-g4">5. You <input type="text" class="answer gap-input" id="32-lesson-g4" aria-label="Question 5" data-key="32-lesson-g4" data-answer="[&quot;don&#39;t have to&quot;,&quot;do not have to&quot;]" autocomplete="off" placeholder="your answer" value=""> bring equipment; it is provided. (no necessity)</label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: don&#39;t have to / do not have to</div></div><button class="check-btn check" type="button" data-group="g">Check answers</button><span class="check-result" data-result="g"></span></div><div class="open-question"><label for="32-lesson-examples">Write two original examples.</label><textarea class="answer" id="32-lesson-examples" data-key="32-lesson-examples" rows="3" placeholder="Write here..."></textarea></div></div></div><div class="sec"><button class="accordion" type="button" aria-expanded="false" aria-controls="ex2"><span class="label-text">2. Reading and comprehension</span><span class="duration">10 min</span></button><div class="panel" id="ex2"><p>Read for the main idea first. Then find the details that support your answers.</p><div class="story"><h3>The first month</h3><p>I have learned several ways to express my ideas this month. I used to answer questions in one short sentence. Now I try to add reasons and examples. Last week, I told a story about a missed bus while my partner listened and asked questions. My teacher gave me feedback, which helped me correct my mistakes. I still need to remember that mustn&#39;t and don&#39;t have to mean different things. My next goal is to speak more naturally when I explain a problem.</p><p>At the beginning of the course, I used to prepare answers silently before speaking because I was worried about making mistakes. That habit made conversations difficult: by the time I had planned my sentence, somebody else had changed the topic. Now I try to begin with a short, clear statement and develop it as I speak. When I forget a word, I describe what I mean instead of immediately translating it. My teacher says that these strategies make my speech easier to follow.</p><p>I have also started using English outside our lessons. Yesterday, while I was looking through pictures from an exhibition, I described them aloud using relative clauses and descriptive adjectives. I noticed that some expressions now come to me automatically. There is still plenty of work to do, but I am pleased that I can identify specific improvements. My progress is most obvious when I compare tasks from different weeks rather than compare myself with other students.</p></div><div data-quiz="r"><div class="exercise"><label for="32-lesson-r0">1. How did the writer use to answer?<br><input type="text" class="answer full-input" id="32-lesson-r0" aria-label="Question 1" data-key="32-lesson-r0" data-answer="[&quot;in one short sentence&quot;,&quot;one short sentence&quot;]" autocomplete="off" placeholder="your answer" value=""></label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: in one short sentence / one short sentence</div></div><div class="exercise"><label for="32-lesson-r1">2. What story did the writer tell?<br><input type="text" class="answer full-input" id="32-lesson-r1" aria-label="Question 2" data-key="32-lesson-r1" data-answer="[&quot;a missed bus&quot;,&quot;about a missed bus&quot;]" autocomplete="off" placeholder="your answer" value=""></label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: a missed bus / about a missed bus</div></div><div class="exercise"><label for="32-lesson-r2">3. Which phrases are still difficult?<br><input type="text" class="answer full-input" id="32-lesson-r2" aria-label="Question 3" data-key="32-lesson-r2" data-answer="[&quot;mustn&#39;t and don&#39;t have to&quot;,&quot;must not and do not have to&quot;]" autocomplete="off" placeholder="your answer" value=""></label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: mustn&#39;t and don&#39;t have to / must not and do not have to</div></div><div class="exercise"><label for="32-lesson-r3">4. Why did the writer prepare answers silently?<br><input type="text" class="answer full-input" id="32-lesson-r3" aria-label="Question 4" data-key="32-lesson-r3" data-answer="[&quot;worried about making mistakes&quot;,&quot;afraid of making mistakes&quot;]" autocomplete="off" placeholder="your answer" value=""></label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: worried about making mistakes / afraid of making mistakes</div></div><div class="exercise"><label for="32-lesson-r4">5. What does the writer do when forgetting a word?<br><input type="text" class="answer full-input" id="32-lesson-r4" aria-label="Question 5" data-key="32-lesson-r4" data-answer="[&quot;describes what they mean&quot;,&quot;describes the meaning&quot;]" autocomplete="off" placeholder="your answer" value=""></label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: describes what they mean / describes the meaning</div></div><div class="exercise"><label for="32-lesson-r5">6. How does the writer measure progress most effectively?<br><input type="text" class="answer full-input" id="32-lesson-r5" aria-label="Question 6" data-key="32-lesson-r5" data-answer="[&quot;comparing tasks from different weeks&quot;,&quot;compare tasks from different weeks&quot;]" autocomplete="off" placeholder="your answer" value=""></label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: comparing tasks from different weeks / compare tasks from different weeks</div></div><button class="check-btn check" type="button" data-group="r">Check answers</button><span class="check-result" data-result="r"></span></div><div class="open-question"><label for="32-lesson-summary">Summarise the text in one sentence and give one supporting detail.</label><textarea class="answer" id="32-lesson-summary" data-key="32-lesson-summary" rows="3" placeholder="Write here..."></textarea></div><p class="mini">Short answers may be phrased differently. Your teacher can accept equivalent supported answers.</p></div></div><div class="sec"><button class="accordion" type="button" aria-expanded="false" aria-controls="ex3"><span class="label-text">3. Speaking challenge</span><span class="duration">9 min</span></button><div class="panel" id="ex3"><div class="speaking-prompt"><h4>💬 Speaking task</h4><p>Checkpoint: speak for 2 minutes about a past challenge and how you solved it. Teacher asks two follow-ups, then scores clarity, accuracy, range and interaction (0-3 each).</p></div><p>Use three useful vocabulary chunks and today's target structure where appropriate. Ask and answer follow-up questions naturally.</p><div class="open-question"><label for="32-lesson-speaking">Preparation notes (not a full script)</label><textarea class="answer" id="32-lesson-speaking" data-key="32-lesson-speaking" rows="5" placeholder="Write here..."></textarea><div class="wordcount" data-count="32-lesson-speaking"></div></div><div class="teacher-only grammar-box rubric-box"><h3>Teacher scoring</h3><p class="mini">0 = not demonstrated; 1 = frequent support; 2 = mostly independent; 3 = clear and confident. Internal course indicator only.</p><table class="rubric"><thead><tr><th>Criterion</th><th>Look for</th><th>0–3</th></tr></thead><tbody><tr><td>Accuracy</td><td>Appropriate grammar and vocabulary</td><td><select class="score" data-score="32-lesson-accuracy"><option value="">—</option><option >0</option><option >1</option><option >2</option><option >3</option></select></td></tr><tr><td>Range</td><td>Varied and precise language</td><td><select class="score" data-score="32-lesson-range"><option value="">—</option><option >0</option><option >1</option><option >2</option><option >3</option></select></td></tr><tr><td>Fluency</td><td>Clear connected ideas / coherence</td><td><select class="score" data-score="32-lesson-fluency"><option value="">—</option><option >0</option><option >1</option><option >2</option><option >3</option></select></td></tr><tr><td>Interaction</td><td>Responds and clarifies / fulfils the writing task</td><td><select class="score" data-score="32-lesson-interaction"><option value="">—</option><option >0</option><option >1</option><option >2</option><option >3</option></select></td></tr></tbody></table><p id="rubricTotal"></p><div class="open-question"><label for="32-lesson-teacherNote">Feedback: strength, priority and next step</label><textarea class="answer" id="32-lesson-teacherNote" data-key="32-lesson-teacherNote" rows="3" placeholder="Write here..."></textarea></div></div></div></div><div class="sec"><button class="accordion" type="button" aria-expanded="false" aria-controls="ex4"><span class="label-text">4. Exit ticket</span><span class="duration">3 min</span></button><div class="panel" id="ex4"><p>Say one thing you can do now. Correct one sentence from today. Choose one target for next lesson.</p><div class="open-question"><label for="32-lesson-exit">My can-do statement and next target</label><textarea class="answer" id="32-lesson-exit" data-key="32-lesson-exit" rows="3" placeholder="Write here..."></textarea></div></div></div></section><nav class="page-nav" aria-label="Lesson navigation"><a href="L31_Getting_Things_Done_Complete.html#lesson" class="" data-nav="31-lesson">← Previous lesson</a><a href="#homework" class="hw-link" data-nav="32-hw">Homework</a><a href="L33_Plans_And_Arrangements_Complete.html#lesson" class="" data-nav="33-lesson">Next lesson →</a><a href="phase4_overview.html" class="" data-nav="32-overview">Back to overview</a></nav><details class="tools" id="lessonTools"><summary>Optional lesson tools</summary><div class="toolrow"><span class="timer-box" id="timer">45:00</span><button class="small-button" id="timerBtn">Start timer</button><button class="small-button" id="timerReset">Reset timer</button></div><div class="toolrow"><label><input type="checkbox" id="teacher" > Teacher mode (show answer keys and rubric)</label></div><div class="toolrow"><button class="small-button " id="complete">Mark lesson complete</button><button class="small-button" id="resetAnswers">Reset this activity</button></div><p class="mini">Answers and completion are saved on this browser when local storage is available. Teacher mode is not password protected.</p><div id="status" class="status" aria-live="polite"></div></details></main></div><script>
+const COURSE={"months":[["B1 foundations & personal stories","Rebuild accuracy, tell connected stories and explain habits and rules."],["Plans, decisions & practical fluency","Arrange events, negotiate, use conditional language and compare options."],["Stronger narratives & independent expression","Explain progress, use richer tenses and evaluate experiences with evidence."],["Real-world communication","Explain processes, report conversations and make polite enquiries and requests."],["Critical thinking & discussion","Develop natural word partnerships, interpret evidence and argue respectfully."],["B1+ integration & portfolio","Use the full language toolkit flexibly, present ideas and demonstrate progress."]],"lessons":[{"n":32,"title":"Month 1 checkpoint: telling my story","focus":"Review: narratives, experience, past habits, clauses, modals","goal":"Demonstrate control and set a target for Month 2.","month":1,"week":4,"slot":"B","checkpoint":true,"diagnostic":false,"listen":false,"hlisten":false,"rule":"Choose tenses by time, use sequencing for stories, relative clauses for definitions and modals for rules/advice. Support opinions with reasons and examples. Review your corrections after the scored task.","examples":"I used to be nervous, but I have improved. While I was training, a coach who was very patient helped me.","vocab":[{"word":"reflect","definition":"Think carefully about past experience"},{"word":"feedback","definition":"Information to help improve"},{"word":"goal","definition":"Result you want to achieve"},{"word":"confidence","definition":"Belief in your ability"},{"word":"strategy","definition":"A planned way to achieve something"}],"order":[3,4,0,1,2],"p":[{"q":"Last year I ___ (start) a sketchbook.","a":["started"]},{"q":"While I ___ (draw), my friend arrived.","a":["was drawing"]},{"q":"I ___ to be shy, but now I speak more. (past habit)","a":["used"]},{"q":"A coach is someone ___ supports a team.","a":["who","that"]},{"q":"You ___ bring equipment; it is provided. (no necessity)","a":["don't have to","do not have to"]}],"h":[{"q":"I ___ (never / perform) on stage before.","a":["have never performed"]},{"q":"When the bell rang, we ___ (work) on a poster.","a":["were working"]},{"q":"Did you ___ to practise daily?","a":["use"]},{"q":"A studio is a place ___ we paint.","a":["where"]},{"q":"You ___ shout in the library. (prohibition)","a":["mustn't","must not"]}],"lesson":{"title":"The first month","text":"I have learned several ways to express my ideas this month. I used to answer questions in one short sentence. Now I try to add reasons and examples. Last week, I told a story about a missed bus while my partner listened and asked questions. My teacher gave me feedback, which helped me correct my mistakes. I still need to remember that mustn't and don't have to mean different things. My next goal is to speak more naturally when I explain a problem.\n\nAt the beginning of the course, I used to prepare answers silently before speaking because I was worried about making mistakes. That habit made conversations difficult: by the time I had planned my sentence, somebody else had changed the topic. Now I try to begin with a short, clear statement and develop it as I speak. When I forget a word, I describe what I mean instead of immediately translating it. My teacher says that these strategies make my speech easier to follow.\n\nI have also started using English outside our lessons. Yesterday, while I was looking through pictures from an exhibition, I described them aloud using relative clauses and descriptive adjectives. I noticed that some expressions now come to me automatically. There is still plenty of work to do, but I am pleased that I can identify specific improvements. My progress is most obvious when I compare tasks from different weeks rather than compare myself with other students.","q":[{"q":"How did the writer use to answer?","a":["in one short sentence","one short sentence"]},{"q":"What story did the writer tell?","a":["a missed bus","about a missed bus"]},{"q":"Which phrases are still difficult?","a":["mustn't and don't have to","must not and do not have to"]},{"q":"Why did the writer prepare answers silently?","a":["worried about making mistakes","afraid of making mistakes"]},{"q":"What does the writer do when forgetting a word?","a":["describes what they mean","describes the meaning"]},{"q":"How does the writer measure progress most effectively?","a":["comparing tasks from different weeks","compare tasks from different weeks"]}]},"hw":{"title":"Looking back","text":"Sara has completed four weeks of a new course. At first, relative clauses seemed difficult, but now she uses them to describe her drawings. She also tells longer stories using while and when. Last Tuesday, she explained why a rule at her school was important. Her teacher asked her to use fewer pauses. Sara has decided to record one short talk every Friday. She will listen to it and note one thing to improve.\n\nInstead of memorising a long list of grammar rules, Sara has begun choosing two or three useful sentences from each lesson. She writes a new example about her own life next to each sentence. When she learned to describe past habits, she explained how her drawing routine used to be different. The personal examples have helped her recognise the grammar more quickly when she reads.\n\nSara's teacher suggested that she should include a few spontaneous questions in her Friday recordings rather than repeat the same prepared introduction. Sara plans to ask her brother to choose a topic and give her thirty seconds to think. After listening, she will record the date, one achievement and one difficulty in a notebook. She hopes that her recordings will show clearer organisation, a wider range of expressions and fewer long pauses. Her aim is not to eliminate every mistake, but to communicate ideas independently and keep a conversation going.","q":[{"q":"What seemed difficult at first?","a":["relative clauses"]},{"q":"What advice did the teacher give?","a":["use fewer pauses","to use fewer pauses"]},{"q":"What will Sara record every Friday?","a":["one short talk","a short talk"]},{"q":"What does Sara write next to each useful sentence?","a":["a new example about her own life","a personal example"]},{"q":"Who will choose a topic for her recordings?","a":["her brother","brother"]},{"q":"What is Sara's aim? A: To communicate independently. B: To memorise every rule before speaking. C: To avoid any spontaneous questions.","a":["a","to communicate independently"]}]},"speak":"Checkpoint: speak for 2 minutes about a past challenge and how you solved it. Teacher asks two follow-ups, then scores clarity, accuracy, range and interaction (0-3 each).","write":"Write 100-120 words about your progress since Lesson 25, with three examples and two specific targets for next month.","oral":"Record your 2-minute checkpoint again after correcting two errors.","warmups":["What have you learnt this month?","Tell me about a memorable event.","Which grammar point feels easiest or most difficult?"],"slug":"L32_Month_1_Checkpoint_Telling_My_Story_Complete"}],"meta":[{"n":25,"title":"B1 restart: what can I do now?","focus":"Diagnostic: past, present perfect, first conditional and opinion","month":1,"week":1,"slot":"A","checkpoint":false,"diagnostic":true,"slug":"L25_B1_Restart_What_Can_I_Do_Now_Complete"},{"n":26,"title":"Experiences versus finished events","focus":"Present perfect and past simple","month":1,"week":1,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L26_Experiences_Versus_Finished_Events_Complete"},{"n":27,"title":"Stories in motion","focus":"Past simple and past continuous","month":1,"week":2,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L27_Stories_In_Motion_Complete"},{"n":28,"title":"Making a story memorable","focus":"Narrative sequencing and reaction phrases","month":1,"week":2,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L28_Making_A_Story_Memorable_Complete"},{"n":29,"title":"Habits then and now","focus":"Used to and past simple","month":1,"week":3,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L29_Habits_Then_And_Now_Complete"},{"n":30,"title":"Describing people and change","focus":"Relative clauses: who, which, that, where","month":1,"week":3,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L30_Describing_People_And_Change_Complete"},{"n":31,"title":"Getting things done","focus":"Obligation and advice: must, have to, should","month":1,"week":4,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L31_Getting_Things_Done_Complete"},{"n":32,"title":"Month 1 checkpoint: telling my story","focus":"Review: narratives, experience, past habits, clauses, modals","month":1,"week":4,"slot":"B","checkpoint":true,"diagnostic":false,"slug":"L32_Month_1_Checkpoint_Telling_My_Story_Complete"},{"n":33,"title":"Plans and arrangements","focus":"Future forms: going to, present continuous, will","month":2,"week":5,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L33_Plans_And_Arrangements_Complete"},{"n":34,"title":"Inviting, accepting and rearranging","focus":"Polite offers, invitations and replies","month":2,"week":5,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L34_Inviting_Accepting_And_Rearranging_Complete"},{"n":35,"title":"Real possibilities","focus":"First conditional with unless, when and as soon as","month":2,"week":6,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L35_Real_Possibilities_Complete"},{"n":36,"title":"Solving practical problems","focus":"Suggestion, agreement and polite disagreement","month":2,"week":6,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L36_Solving_Practical_Problems_Complete"},{"n":37,"title":"Imagining different situations","focus":"Second conditional","month":2,"week":7,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L37_Imagining_Different_Situations_Complete"},{"n":38,"title":"Giving thoughtful advice","focus":"If I were you; should; could; first vs second conditional","month":2,"week":7,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L38_Giving_Thoughtful_Advice_Complete"},{"n":39,"title":"Comparing options fairly","focus":"Comparatives, superlatives, too/enough and as...as","month":2,"week":8,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L39_Comparing_Options_Fairly_Complete"},{"n":40,"title":"Month 2 checkpoint: decision maker","focus":"Review future forms, conditions, advice and comparison","month":2,"week":8,"slot":"B","checkpoint":true,"diagnostic":false,"slug":"L40_Month_2_Checkpoint_Decision_Maker_Complete"},{"n":41,"title":"What has been happening?","focus":"Present perfect continuous; simple vs continuous","month":3,"week":9,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L41_What_Has_Been_Happening_Complete"},{"n":42,"title":"Talking about routines and progress","focus":"For, since, how long; progress interviews","month":3,"week":9,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L42_Talking_About_Routines_And_Progress_Complete"},{"n":43,"title":"Past before past","focus":"Past perfect with past simple","month":3,"week":10,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L43_Past_Before_Past_Complete"},{"n":44,"title":"Explaining why things happen","focus":"Cause, result and contrast linkers","month":3,"week":10,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L44_Explaining_Why_Things_Happen_Complete"},{"n":45,"title":"Making predictions from clues","focus":"Modal deduction: must, might, could, can't","month":3,"week":11,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L45_Making_Predictions_From_Clues_Complete"},{"n":46,"title":"Listening for key information","focus":"Listening: prediction, gist, specific detail, clarification","month":3,"week":11,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L46_Listening_For_Key_Information_Complete"},{"n":47,"title":"A more precise description","focus":"Adjective order and participle adjectives (-ed/-ing)","month":3,"week":12,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L47_A_More_Precise_Description_Complete"},{"n":48,"title":"Reviewing an experience","focus":"Reviews: description, evaluation and recommendation","month":3,"week":12,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L48_Reviewing_An_Experience_Complete"},{"n":49,"title":"From notes to a clear paragraph","focus":"P.E.E. development and evidence","month":3,"week":13,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L49_From_Notes_To_A_Clear_Paragraph_Complete"},{"n":50,"title":"Month 3 checkpoint: independent speaker","focus":"Review duration, narrative sequencing, linkers, deductions and reviews","month":3,"week":13,"slot":"B","checkpoint":true,"diagnostic":false,"slug":"L50_Month_3_Checkpoint_Independent_Speaker_Complete"},{"n":51,"title":"How things are made","focus":"Present simple passive","month":4,"week":14,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L51_How_Things_Are_Made_Complete"},{"n":52,"title":"What happened to it?","focus":"Past simple passive","month":4,"week":14,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L52_What_Happened_To_It_Complete"},{"n":53,"title":"Reporting what someone said","focus":"Reported speech: statements","month":4,"week":15,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L53_Reporting_What_Someone_Said_Complete"},{"n":54,"title":"Reporting questions and requests","focus":"Reported questions, commands and requests","month":4,"week":15,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L54_Reporting_Questions_And_Requests_Complete"},{"n":55,"title":"Polite questions in everyday life","focus":"Indirect questions","month":4,"week":16,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L55_Polite_Questions_In_Everyday_Life_Complete"},{"n":56,"title":"Making and responding to complaints","focus":"Polite complaints, apologies and solutions","month":4,"week":16,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L56_Making_And_Responding_To_Complaints_Complete"},{"n":57,"title":"Joining ideas in a formal email","focus":"Formal email structure and polite requests","month":4,"week":17,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L57_Joining_Ideas_In_A_Formal_Email_Complete"},{"n":58,"title":"Month 4 checkpoint: clear communication","focus":"Review passive, reported speech, indirect questions and requests","month":4,"week":17,"slot":"B","checkpoint":true,"diagnostic":false,"slug":"L58_Month_4_Checkpoint_Clear_Communication_Complete"},{"n":59,"title":"Choices and preferences","focus":"Gerunds and infinitives after common verbs","month":5,"week":18,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L59_Choices_And_Preferences_Complete"},{"n":60,"title":"Multi-word verbs in real life","focus":"Phrasal verbs: everyday routines and projects","month":5,"week":18,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L60_Multi_Word_Verbs_In_Real_Life_Complete"},{"n":61,"title":"Making suggestions sound natural","focus":"Collocations with make, do, take, have","month":5,"week":19,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L61_Making_Suggestions_Sound_Natural_Complete"},{"n":62,"title":"News and media: understanding the main idea","focus":"Skimming, scanning, main point and detail","month":5,"week":19,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L62_News_And_Media_Understanding_The_Main_Idea_Complete"},{"n":63,"title":"Fact, opinion and evidence","focus":"Evaluating claims and language of certainty","month":5,"week":20,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L63_Fact_Opinion_And_Evidence_Complete"},{"n":64,"title":"Debating respectfully","focus":"Argument, counterargument and concession","month":5,"week":20,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L64_Debating_Respectfully_Complete"},{"n":65,"title":"Managing quantities and resources","focus":"Quantifiers: much, many, few, little, enough, plenty","month":5,"week":21,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L65_Managing_Quantities_And_Resources_Complete"},{"n":66,"title":"Month 5 checkpoint: critical thinker","focus":"Review verb patterns, phrasal verbs, collocations, reading and argument","month":5,"week":21,"slot":"B","checkpoint":true,"diagnostic":false,"slug":"L66_Month_5_Checkpoint_Critical_Thinker_Complete"},{"n":67,"title":"Regrets and lessons learned","focus":"Third conditional introduction","month":6,"week":22,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L67_Regrets_And_Lessons_Learned_Complete"},{"n":68,"title":"Three kinds of condition","focus":"Mixed review: first, second and third conditionals (not mixed forms)","month":6,"week":22,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L68_Three_Kinds_Of_Condition_Complete"},{"n":69,"title":"Using the right words for the right person","focus":"Register, paraphrasing and repair strategies","month":6,"week":23,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L69_Using_The_Right_Words_For_The_Right_Person_Complete"},{"n":70,"title":"Telling a compelling true-to-life story","focus":"Integrated narrative: past, past continuous, past perfect and linkers","month":6,"week":23,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L70_Telling_A_Compelling_True_To_Life_Story_Complete"},{"n":71,"title":"Preparing a persuasive presentation","focus":"Presentations: signposting, supporting points, conclusions","month":6,"week":24,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L71_Preparing_A_Persuasive_Presentation_Complete"},{"n":72,"title":"Scene comparison and speculation","focus":"Comparing visual scenes, modal deduction, contrast","month":6,"week":24,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L72_Scene_Comparison_And_Speculation_Complete"},{"n":73,"title":"Integrated reading: inference and paraphrase","focus":"Reading beyond literal facts","month":6,"week":25,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L73_Integrated_Reading_Inference_And_Paraphrase_Complete"},{"n":74,"title":"Integrated writing: balanced article","focus":"Organising longer B1+ texts; cohesion and editing","month":6,"week":25,"slot":"B","checkpoint":false,"diagnostic":false,"slug":"L74_Integrated_Writing_Balanced_Article_Complete"},{"n":75,"title":"Final rehearsal: B1+ skills challenge","focus":"Integrated grammar, reading, listening, writing and speaking","month":6,"week":26,"slot":"A","checkpoint":false,"diagnostic":false,"slug":"L75_Final_Rehearsal_B1_Skills_Challenge_Complete"},{"n":76,"title":"Final B1+ portfolio assessment","focus":"Integrated independent performance","month":6,"week":26,"slot":"B","checkpoint":true,"diagnostic":false,"slug":"L76_Final_B1_Portfolio_Assessment_Complete"}]};const START={"n":32,"mode":"lesson"};const SINGLE=true;
+const lessons=COURSE.lessons, months=COURSE.months, meta=COURSE.meta, $=id=>document.getElementById(id);
+let state={answers:{},done:{},scores:{}};
+try{let data=localStorage.getItem('melinda-phase4-v1');if(data)state={...state,...JSON.parse(data)}}catch(e){}
+let teacher=false,current=START.n||25,mode=START.mode||'overview',secs=2700,running=false,interval=null;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=x=>String(x??'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const canonical=x=>norm(x).replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/\bi'm\b/g,'i am').replace(/\bi've\b/g,'i have').replace(/\bi'll\b/g,'i will').replace(/\bi'd\b/g,'i would').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const val=k=>state.answers[k]||'';
+const scope=()=>current+'-'+mode+'-';
+const get=()=>lessons.find(x=>x.n===current)||lessons[0];
+const titlecase=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const countDone=m=>meta.filter(x=>state.done[x.n+'-'+m]).length;
+function status(s){if($('status'))$('status').textContent=s;}
+function save(){try{localStorage.setItem('melinda-phase4-v1',JSON.stringify(state));status('Progress saved on this browser.')}catch(e){status('Browser storage is unavailable; progress lasts for this session only.')}}
+function target(n,m){if(m==='overview')return 'phase4_overview.html';let x=meta.find(x=>x.n===n);let hash=m==='hw'?'#homework':'#lesson';return START.mode!=='overview'&&n===START.n?hash:x.slug+'.html'+hash}
+function navlink(n,m,caption,classes=''){return '<a href="'+esc(target(n,m))+'" class="'+classes+'" data-nav="'+n+'-'+m+'">'+esc(caption)+'</a>'}
+function header(title,subtitle,extra=''){return '<header class="page-header"><h1>'+esc(title)+'</h1><p class="subtitle">'+esc(subtitle)+'</p>'+extra+'</header>'}
+function accordion(title,duration,body,id){return '<div class="sec"><button class="accordion" type="button" aria-expanded="false" aria-controls="'+id+'"><span class="label-text">'+esc(title)+'</span>'+(duration?'<span class="duration">'+duration+' min</span>':'')+'</button><div class="panel" id="'+id+'">'+body+'</div></div>'}
+function openbox(key,label,rows=3){let k=scope()+key;return '<div class="open-question"><label for="'+k+'">'+esc(label)+'</label><textarea class="answer" id="'+k+'" data-key="'+k+'" rows="'+rows+'" placeholder="Write here...">'+esc(val(k))+'</textarea>'+(rows>=5?'<div class="wordcount" data-count="'+k+'"></div>':'')+'</div>'}
+function item(q,i,g){let k=scope()+g+i;
+ let inp='<input type="text" class="answer '+(q.q.includes('___')?'gap-input':'full-input')+'" id="'+k+'" aria-label="Question '+(i+1)+'" data-key="'+k+'" data-answer="'+esc(JSON.stringify(q.a))+'" autocomplete="off" placeholder="your answer" value="'+esc(val(k))+'">';
+ let prompt=esc(q.q).replace(/ (A|B|C): /g,"<br>$1: ");let line=q.q.includes('___')?prompt.replace('___',inp):prompt+'<br>'+inp;
+ return '<div class="exercise"><label for="'+k+'">'+(i+1)+'. '+line+'</label><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Suggested answer: '+esc(q.a.join(' / '))+'</div></div>';
+}
+function checkbtn(g){return '<button class="check-btn check" type="button" data-group="'+g+'">Check answers</button><span class="check-result" data-result="'+g+'"></span>'}
+function quiz(qs,g){return '<div data-quiz="'+g+'">'+qs.map((q,i)=>item(q,i,g)).join('')+checkbtn(g)+'</div>'}
+function matching(x){let k=scope()+'v',letters='ABCDE';return '<p>Match each word to its definition. Then use two of the words in new sentences.</p><div data-quiz="v"><div class="matching-grid"><ol>'+x.vocab.map((v,i)=>{let a=letters[x.order.indexOf(i)];return '<li class="match-option"><label for="'+k+i+'"><strong>'+esc(v.word)+'</strong></label><select class="answer" id="'+k+i+'" data-key="'+k+i+'" data-answer="'+esc(JSON.stringify([a]))+'"><option value="">Choose letter</option>'+letters.split('').map(l=>'<option '+(val(k+i)===l?'selected':'')+'>'+l+'</option>').join('')+'</select><span class="feedback-msg" aria-live="polite"></span><div class="answerkey">Answer: '+a+'</div></li>'}).join('')+'</ol><ol type="A" class="def">'+x.order.map(i=>'<li>'+esc(x.vocab[i].definition)+'</li>').join('')+'</ol></div>'+checkbtn('v')+'</div>'+openbox('vextra','Use two words in original sentences.',3)}
+function passage(x,hw){let p=hw?x.hw:x.lesson,islisten=hw?x.hlisten:x.listen;
+ let body='<p>'+(islisten?'Listen twice. First listen for the main idea, then answer the questions. Your teacher can read the text or you can use Read aloud.':'Read for the main idea first. Then find the details that support your answers.')+'</p>';
+ const story='<div class="story"><h3>'+esc(p.title)+'</h3>'+p.text.split(/\n\s*\n/).map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
+ if(islisten)body+='<div class="read-controls"><button class="small-button active" id="readAloud" type="button">▶ Read aloud</button><button class="small-button" id="stopAudio" type="button">Stop</button><span class="mini">Browser voice, if available</span></div><details class="transcript"><summary>Show transcript after listening</summary>'+story+'</details>';else body+=story;
+ return body+quiz(p.q,'r')+openbox('summary',islisten?'Summarise the main message in one sentence.':'Summarise the text in one sentence and give one supporting detail.',3)+'<p class="mini">Short answers may be phrased differently. Your teacher can accept equivalent supported answers.</p>';
+}
+function rubric(){return '<div class="teacher-only grammar-box rubric-box"><h3>Teacher scoring</h3><p class="mini">0 = not demonstrated; 1 = frequent support; 2 = mostly independent; 3 = clear and confident. Internal course indicator only.</p><table class="rubric"><thead><tr><th>Criterion</th><th>Look for</th><th>0–3</th></tr></thead><tbody>'+[['accuracy','Appropriate grammar and vocabulary'],['range','Varied and precise language'],['fluency','Clear connected ideas / coherence'],['interaction','Responds and clarifies / fulfils the writing task']].map(([a,b])=>'<tr><td>'+titlecase(a)+'</td><td>'+b+'</td><td><select class="score" data-score="'+scope()+a+'"><option value="">—</option>'+[0,1,2,3].map(n=>'<option '+(state.scores[scope()+a]===String(n)?'selected':'')+'>'+n+'</option>').join('')+'</select></td></tr>').join('')+'</tbody></table><p id="rubricTotal"></p>'+openbox('teacherNote','Feedback: strength, priority and next step',3)+'</div>'}
+function tools(){let done=!!state.done[current+'-'+mode];return '<details class="tools" id="lessonTools"><summary>Optional lesson tools</summary><div class="toolrow"><span class="timer-box" id="timer">45:00</span><button class="small-button" id="timerBtn">Start timer</button><button class="small-button" id="timerReset">Reset timer</button></div><div class="toolrow"><label><input type="checkbox" id="teacher" '+(teacher?'checked':'')+'> Teacher mode (show answer keys and rubric)</label></div><div class="toolrow"><button class="small-button '+(done?'active':'')+'" id="complete">'+(done?'Completed ✓ — undo':'Mark '+(mode==='hw'?'homework':'lesson')+' complete')+'</button><button class="small-button" id="resetAnswers">Reset this activity</button></div><p class="mini">Answers and completion are saved on this browser when local storage is available. Teacher mode is not password protected.</p><div id="status" class="status" aria-live="polite"></div></details>'}
+function coursepage(x,hw){let out=header((hw?'Homework ':'Lesson ')+x.n+': '+titlecase(x.title), (x.n<41?'B1':'B1 → B1+')+' '+(hw?'Independent Practice':'English Lesson')+' · ~45 minutes' );
+ out+='<nav class="pair-tabs" aria-label="Lesson and homework"><a href="#lesson" aria-current="'+(hw?'false':'page')+'">📖 Lesson · 45 min</a><a href="#homework" aria-current="'+(hw?'page':'false')+'">✍️ Homework · 45 min</a></nav>';
+ if(!hw){
+  out+='<section class="lesson-section"><div class="warmup-box"><h3>🗣️ Warm-up <span class="mini">· 5 min</span></h3><p>Talk about these questions with your teacher. Use full sentences.</p><ul>'+x.warmups.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul><p class="note"><strong>Goal:</strong> '+esc(x.goal)+'</p></div></section>';
+  out+='<section class="lesson-section"><div class="grammar-box"><h3>'+esc(x.focus)+' <span class="mini">· 8 min</span></h3><p>'+esc(x.rule)+'</p></div><div class="grammar-box"><h3>Examples</h3><p>'+esc(x.examples)+'</p></div><div class="grammar-box"><h3>Useful vocabulary</h3><table class="matching-table"><tbody>'+x.vocab.map(v=>'<tr><td>'+esc(v.word)+'</td><td>'+esc(v.definition)+'</td></tr>').join('')+'</tbody></table><p class="notebottom">Practise using each expression in a new sentence.</p></div></section>';
+  if(x.checkpoint||x.diagnostic)out+='<p class="instr">Assessment focus: complete the tasks before checking answers. Discuss your performance and agree a target with your teacher.</p>';
+  out+='<section class="lesson-section"><h2>Practice</h2>'+accordion('1. Guided grammar and language practice',10,'<p>Complete the gaps or follow the instructions. Explain two choices aloud.</p>'+quiz(x.p,'g')+openbox('examples','Write two original examples.',3),'ex1')+accordion('2. '+(x.listen?'Listening and comprehension':'Reading and comprehension'),10,passage(x,false),'ex2')+accordion('3. Speaking challenge',9,'<div class="speaking-prompt"><h4>💬 Speaking task</h4><p>'+esc(x.speak)+'</p></div><p>Use three useful vocabulary chunks and today\'s target structure where appropriate. Ask and answer follow-up questions naturally.</p>'+openbox('speaking','Preparation notes (not a full script)',5)+rubric(),'ex3')+accordion('4. Exit ticket',3,'<p>Say one thing you can do now. Correct one sentence from today. Choose one target for next lesson.</p>'+openbox('exit','My can-do statement and next target',3),'ex4')+'</section>';
+ }else{
+  out+='<section class="lesson-section"><div class="warmup-box"><h3>📚 Homework practice</h3><p>Work through the five sections below independently. Complete each exercise before checking your answers.</p><p class="note"><strong>Focus:</strong> '+esc(x.focus)+'</p></div></section>';
+  if(x.checkpoint||x.diagnostic)out+='<p class="instr">Complete this checkpoint independently before checking. Your teacher will review the speaking and writing tasks.</p>';
+  out+=accordion('1. Vocabulary matching',8,matching(x),'hw1')+accordion('2. Independent grammar and language practice',10,'<p>Complete the five items. Check your answers, correct mistakes and create two more examples.</p>'+quiz(x.h,'g')+openbox('extra','Two additional examples or corrections',3),'hw2')+accordion('3. '+(x.hlisten?'Listening practice':'Reading comprehension'),9,passage(x,true),'hw3')+accordion('4. Writing practice',13,'<div class="writing-prompt"><h4>✍️ Writing task</h4><p>'+esc(x.write)+'</p></div><p>Plan, draft and proofread. Check tense, subject–verb agreement, vocabulary, spelling and linking.</p>'+openbox('writing','Your writing',12)+rubric(),'hw4')+accordion('5. Fluency practice',5,'<div class="speaking-prompt"><h4>🗣️ Speak aloud</h4><p>'+esc(x.oral)+'</p></div><p>Practise aloud or record on your own device. Listen back and correct one error.</p>'+openbox('reflection','My reflection and one improvement',4),'hw5');
+ }
+ out+='<nav class="page-nav" aria-label="Lesson navigation">'+(x.n>25?navlink(x.n-1,hw?'hw':'lesson','← Previous '+(hw?'homework':'lesson')):'<span></span>')+navlink(x.n,hw?'lesson':'hw',hw?'Back to lesson':'Homework','hw-link')+(x.n<76?navlink(x.n+1,hw?'hw':'lesson','Next '+(hw?'homework':'lesson')+' →'):'<span></span>')+navlink(x.n,'overview','Back to overview')+'</nav>'+tools();
+ return out;
+}
+function overview(){let completed=countDone('lesson')+countDone('hw');let out=header('Phase 4: Road to B1+','Melinda Metin · 26 weeks · Lessons 25–76');
+ out+='<div class="warmup-box"><h3>🎯 Our next six months</h3><p>Two 45-minute lessons and two 45-minute homework activities each week. Begin with the diagnostic, then build towards more confident, independent English.</p><div class="progress-count">'+countDone('lesson')+'/52 lessons · '+countDone('hw')+'/52 homework completed</div><div class="progress-track"><div style="width:'+Math.round(completed/104*100)+'%"></div></div></div>';
+ for(let i=0;i<months.length;i++){let m=months[i],ls=meta.filter(x=>x.month===i+1),body='<p class="mini" style="margin-bottom:8px">'+esc(m[1])+'</p>';
+  for(let j=0;j<ls.length;j+=2){let pair=ls.slice(j,j+2);body+='<div class="week-row"><p class="week-label">WEEK '+pair[0].week+'</p>'+pair.map(x=>'<div class="overview-lesson"><div class="topic">L'+x.n+' · '+esc(titlecase(x.title))+'<small>'+esc(x.focus)+(x.checkpoint?' · Checkpoint':'')+'</small></div>'+navlink(x.n,'lesson',state.done[x.n+'-lesson']?'Lesson ✓':'Lesson','small-button '+(state.done[x.n+'-lesson']?'complete-link':''))+navlink(x.n,'hw',state.done[x.n+'-hw']?'HW ✓':'HW','small-button '+(state.done[x.n+'-hw']?'complete-link':''))+'</div>').join('')+'</div>'}
+  out+='<div class="overview-section">'+accordion('Month '+(i+1)+': '+m[0],null,body,'month'+(i+1))+'</div>';
+ }
+ out+='<div class="grammar-box"><h3>For the teacher</h3><p>Open Lesson A and B each week, followed by their matching homework. Use the monthly checkpoints to adjust the pace. Teacher mode, 45-minute timer and saved progress are available under each lesson\'s optional tools. The final assessment is an internal course assessment, not official CEFR certification.</p></div>';
+ return out;
+}
+function updateTimer(){if($('timer'))$('timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')}
+function stopTimer(){clearInterval(interval);running=false;}
+function resetTimer(){stopTimer();secs=2700;if($('timerBtn'))$('timerBtn').textContent='Start timer';updateTimer()}
+function toggleTimer(){if(running){stopTimer();$('timerBtn').textContent='Resume';return}if(secs<=0)return;running=true;$('timerBtn').textContent='Pause';let end=Date.now()+secs*1000;interval=setInterval(()=>{secs=Math.max(0,Math.ceil((end-Date.now())/1000));updateTimer();if(!secs){stopTimer();$('timerBtn').textContent='Finished';status('45 minutes complete.')}},250)}
+function navigate(n,m){if(window.speechSynthesis)window.speechSynthesis.cancel();resetTimer();current=n;mode=m;teacher=false;document.body.classList.remove('teacher');render();window.scrollTo({top:0,behavior:'auto'});}
+function parseHash(){if(START.mode==='overview'){mode='overview';return}current=START.n;mode=location.hash==='#homework'?'hw':'lesson'}
+function countWords(k){let e=document.querySelector('[data-count="'+k+'"]');if(e)e.textContent=(val(k).trim()?val(k).trim().split(/\s+/).length:0)+' words'}
+function checkQuiz(b){let box=b.closest('[data-quiz]'),qs=box.querySelectorAll('[data-answer]'),n=0;qs.forEach(e=>{let ans=JSON.parse(e.dataset.answer),v=e.value.trim(),ok=v!==''&&ans.some(a=>norm(a)===norm(v)||canonical(a)===canonical(v));if(ok)n++;e.classList.toggle('correct',ok);e.classList.toggle('incorrect',!ok);let f=e.closest('.exercise,.match-option').querySelector('.feedback-msg');if(f){f.className='feedback-msg '+(ok?'ok':'bad');f.textContent=ok?'✓ Correct':v?'✗ Try again':'Please answer.'}});box.querySelector('[data-result]').textContent=n+' / '+qs.length+' correct.'}
+function bind(){document.querySelectorAll('.accordion').forEach(b=>b.onclick=()=>{let p=b.nextElementSibling,open=!p.classList.contains('open');p.classList.toggle('open',open);b.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open))});
+ document.querySelectorAll('[data-key]').forEach(e=>{e.oninput=e.onchange=()=>{state.answers[e.dataset.key]=e.value;e.classList.remove('correct','incorrect');let p=e.closest('.exercise,.match-option');if(p){let f=p.querySelector('.feedback-msg');if(f){f.className='feedback-msg';f.textContent=''}}countWords(e.dataset.key);save()};countWords(e.dataset.key)});
+ document.querySelectorAll('.check').forEach(b=>b.onclick=()=>checkQuiz(b));
+ let score=()=>{let opts=[...document.querySelectorAll('.score')],sum=opts.reduce((a,e)=>a+Number(e.value||0),0);if($('rubricTotal'))$('rubricTotal').textContent=opts.some(e=>e.value==='')?'Complete all four criteria.':'Score: '+sum+'/12';};
+ document.querySelectorAll('.score').forEach(e=>e.onchange=()=>{state.scores[e.dataset.score]=e.value;save();score()});score();
+ if($('teacher'))$('teacher').onchange=e=>{teacher=e.target.checked;document.body.classList.toggle('teacher',teacher)};
+ if($('timerBtn'))$('timerBtn').onclick=toggleTimer;
+ if($('timerReset'))$('timerReset').onclick=resetTimer;
+ if($('readAloud')){$('readAloud').onclick=()=>{if(!('speechSynthesis' in window)){status('Voice playback unavailable. Use the transcript.');return}speechSynthesis.cancel();let p=mode==='hw'?get().hw:get().lesson,u=new SpeechSynthesisUtterance(p.text);u.lang='en-GB';u.rate=.87;u.onerror=()=>status('Voice playback unavailable. Use the transcript.');speechSynthesis.speak(u)};$('stopAudio').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel()}};
+ if($('complete')){$('complete').onclick=()=>{let k=current+'-'+mode;state.done[k]=!state.done[k];save();$('complete').textContent=state.done[k]?'Completed ✓ — undo':'Mark '+(mode==='hw'?'homework':'lesson')+' complete';$('complete').classList.toggle('active',!!state.done[k])};$('resetAnswers').onclick=()=>{if(confirm('Reset only this activity’s answers, scores and completion?')){let k=scope();Object.keys(state.answers).filter(z=>z.startsWith(k)).forEach(z=>delete state.answers[z]);Object.keys(state.scores).filter(z=>z.startsWith(k)).forEach(z=>delete state.scores[z]);delete state.done[current+'-'+mode];save();render()}};}
+}
+function render(){let x=get();$('main').innerHTML=mode==='overview'?overview():coursepage(x,mode==='hw');document.title=mode==='overview'?'Phase 4: Road to B1+ — Melinda Metin':(mode==='hw'?'Homework ':'Lesson ')+x.n+': '+titlecase(x.title);bind();if(mode==='overview'){let a=$('month1');if(a){a.classList.add('open');a.previousElementSibling.classList.add('open');a.previousElementSibling.setAttribute('aria-expanded','true')}}}
+function init(){parseHash();render();if(START.mode!=='overview')window.addEventListener('hashchange',()=>{parseHash();resetTimer();teacher=false;document.body.classList.remove('teacher');if(window.speechSynthesis)window.speechSynthesis.cancel();render();window.scrollTo({top:0,behavior:'instant'})});}
+
+
+init();</script></body></html>
